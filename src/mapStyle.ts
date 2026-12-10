@@ -9,7 +9,10 @@ export type Palette = {
   background: string;
   /** Unvisited land. Two stops: drawn as a diagonal gradient for a foil look. */
   land: [string, string];
+  /** Line between visited countries, and around them. */
   border: string;
+  /** Line between unvisited countries: a darker tone of the land colour. */
+  landBorder: string;
   text: string;
   subtext: string;
   /** null = one colour per continent */
@@ -18,16 +21,16 @@ export type Palette = {
 
 export const PALETTES: Record<MapStyleId, Record<Scheme, Palette>> = {
   gold: {
-    dark: { background: "#15161A", land: ["#F0CE6E", "#B5832A"], border: "#15161A", text: "#F4E3B0", subtext: "#A99C7C", visited: null },
-    light: { background: "#FBF5E6", land: ["#EBC560", "#BF8C2C"], border: "#FBF5E6", text: "#4A3A12", subtext: "#8A7A52", visited: null },
+    dark: { background: "#15161A", land: ["#F0CE6E", "#B5832A"], border: "#15161A", landBorder: "#8A6218", text: "#F4E3B0", subtext: "#A99C7C", visited: null },
+    light: { background: "#FBF5E6", land: ["#EBC560", "#BF8C2C"], border: "#FBF5E6", landBorder: "#94691A", text: "#4A3A12", subtext: "#8A7A52", visited: null },
   },
   atlas: {
-    dark: { background: "#0F2233", land: ["#42566B", "#364759"], border: "#0F2233", text: "#E8F1F8", subtext: "#8FA6B8", visited: null },
-    light: { background: "#D3E8F3", land: ["#F7F0DE", "#EDE3CB"], border: "#D3E8F3", text: "#17324A", subtext: "#5B7890", visited: null },
+    dark: { background: "#0F2233", land: ["#42566B", "#364759"], border: "#0F2233", landBorder: "#27364A", text: "#E8F1F8", subtext: "#8FA6B8", visited: null },
+    light: { background: "#D3E8F3", land: ["#F7F0DE", "#EDE3CB"], border: "#D3E8F3", landBorder: "#CFC3A2", text: "#17324A", subtext: "#5B7890", visited: null },
   },
   minimal: {
-    dark: { background: "#1C1C1E", land: ["#3F3F45", "#3A3A3F"], border: "#1C1C1E", text: "#FFFFFF", subtext: "#98989F", visited: "#F2C14E" },
-    light: { background: "#FFFFFF", land: ["#DDDDE2", "#D6D6DB"], border: "#FFFFFF", text: "#111111", subtext: "#6C6C70", visited: "#D99A1C" },
+    dark: { background: "#1C1C1E", land: ["#3F3F45", "#3A3A3F"], border: "#1C1C1E", landBorder: "#2C2C31", text: "#FFFFFF", subtext: "#98989F", visited: "#F2C14E" },
+    light: { background: "#FFFFFF", land: ["#DDDDE2", "#D6D6DB"], border: "#FFFFFF", landBorder: "#C2C2C8", text: "#111111", subtext: "#6C6C70", visited: "#D99A1C" },
   },
 };
 

@@ -36,7 +36,7 @@ struct MapLayer: View {
         endPoint: CGPoint(x: offsetX + world.size.width * scale, y: offsetY + world.size.height * scale)
       )
       let border = GraphicsContext.Shading.color(palette.border)
-      let borderWidth: CGFloat = 0.35
+      let landBorder = GraphicsContext.Shading.color(palette.landBorder)
 
       for country in world.countries {
         let isVisited = !country.id.isEmpty && visited.contains(country.id)
@@ -52,10 +52,13 @@ struct MapLayer: View {
           shading = foil
         }
 
-        let shape = country.path.applying(transform)
-        context.fill(shape, with: shading, style: FillStyle(eoFill: true))
-        if fullColor {
-          context.stroke(shape, with: border, lineWidth: borderWidth)
+        // Islands too small to have an outline are drawn as dots only.
+        if !country.path.isEmpty {
+          let shape = country.path.applying(transform)
+          context.fill(shape, with: shading, style: FillStyle(eoFill: true))
+          if fullColor {
+            context.stroke(shape, with: isVisited ? border : landBorder, lineWidth: isVisited ? 0.35 : 0.5)
+          }
         }
 
         // Islands and microstates are too small to see at this scale. Give them a dot.

@@ -157,18 +157,22 @@ const BaseLayer = memo(function BaseLayer(props: {
     const isVisited = shape.id !== "" && visited.has(shape.id);
     const showColor = isVisited || (shape.id !== "" && uncovered.has(shape.id));
     const color = visitedColor(palette, shape.continent, shape.shade, scheme);
-    (showColor ? colored : land).push(
-      <Path
-        key={key}
-        d={shape.d}
-        fill={showColor ? color : "url(#foil)"}
-        fillRule="evenodd"
-        stroke={palette.border}
-        strokeWidth={0.5}
-        strokeLinejoin="round"
-        vectorEffect="non-scaling-stroke"
-      />
-    );
+    // Islands too small to have an outline are drawn as dots only. An empty path must not
+    // be drawn at all: with a gradient fill it would paint the whole map.
+    if (shape.d) {
+      (showColor ? colored : land).push(
+        <Path
+          key={key}
+          d={shape.d}
+          fill={showColor ? color : "url(#foil)"}
+          fillRule="evenodd"
+          stroke={showColor ? palette.border : palette.landBorder}
+          strokeWidth={showColor ? 0.5 : 0.7}
+          strokeLinejoin="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      );
+    }
     const onScreen = shape.size * dotScale;
     if (shape.id !== "" && (isVisited ? onScreen < 3 : onScreen < 1.6)) {
       dots.push(
@@ -468,12 +472,16 @@ export function ScratchMap({ width, height, visited, scheme, onScratched }: Prop
           </Defs>
           {partly.map((code) => {
             const country = COUNTRIES.find((c) => c.id === code);
-            return country ? (
+            return country && country.d ? (
               <Path
                 key={code}
                 d={country.d}
                 fill="url(#foil)"
                 fillRule="evenodd"
+                stroke={palette.landBorder}
+                strokeWidth={0.7}
+                strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
                 mask={`url(#scratch-${code})`}
               />
             ) : null;

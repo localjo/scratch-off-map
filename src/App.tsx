@@ -38,7 +38,7 @@ function Home() {
   const entitlement = useEntitlement();
   const [query, setQuery] = useState("");
   const [paywallOpen, setPaywallOpen] = useState(false);
-  const [screen, setScreen] = useState<"list" | "map">("list");
+  const [screen, setScreen] = useState<"map" | "list">("map");
   const [mapSize, setMapSize] = useState({ width: 0, height: 0 });
 
   const onScratched = useCallback((code: string) => toggle(code, true), [toggle]);
@@ -87,7 +87,7 @@ function Home() {
       </View>
 
       <View style={[styles.segments, { backgroundColor: theme.field }]}>
-        {(["list", "map"] as const).map((id) => (
+        {(["map", "list"] as const).map((id) => (
           <Pressable
             key={id}
             onPress={() => setScreen(id)}

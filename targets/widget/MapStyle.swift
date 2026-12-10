@@ -34,7 +34,10 @@ struct Palette {
   let background: Color
   /// Unvisited land. Two stops, drawn as a diagonal gradient for a foil look.
   let land: [Color]
+  /// Line between visited countries, and around them.
   let border: Color
+  /// Line between unvisited countries: a darker tone of the land colour.
+  let landBorder: Color
   let text: Color
   let subtext: Color
   /// nil = one colour per continent
@@ -44,17 +47,17 @@ struct Palette {
   static func resolve(_ style: MapStyleOption, dark: Bool) -> Palette {
     switch (style, dark) {
     case (.gold, true):
-      return Palette(background: Color(hex: 0x15161A), land: [Color(hex: 0xF0CE6E), Color(hex: 0xB5832A)], border: Color(hex: 0x15161A), text: Color(hex: 0xF4E3B0), subtext: Color(hex: 0xA99C7C), visited: nil, isDark: true)
+      return Palette(background: Color(hex: 0x15161A), land: [Color(hex: 0xF0CE6E), Color(hex: 0xB5832A)], border: Color(hex: 0x15161A), landBorder: Color(hex: 0x8A6218), text: Color(hex: 0xF4E3B0), subtext: Color(hex: 0xA99C7C), visited: nil, isDark: true)
     case (.gold, false):
-      return Palette(background: Color(hex: 0xFBF5E6), land: [Color(hex: 0xEBC560), Color(hex: 0xBF8C2C)], border: Color(hex: 0xFBF5E6), text: Color(hex: 0x4A3A12), subtext: Color(hex: 0x8A7A52), visited: nil, isDark: false)
+      return Palette(background: Color(hex: 0xFBF5E6), land: [Color(hex: 0xEBC560), Color(hex: 0xBF8C2C)], border: Color(hex: 0xFBF5E6), landBorder: Color(hex: 0x94691A), text: Color(hex: 0x4A3A12), subtext: Color(hex: 0x8A7A52), visited: nil, isDark: false)
     case (.atlas, true):
-      return Palette(background: Color(hex: 0x0F2233), land: [Color(hex: 0x42566B), Color(hex: 0x364759)], border: Color(hex: 0x0F2233), text: Color(hex: 0xE8F1F8), subtext: Color(hex: 0x8FA6B8), visited: nil, isDark: true)
+      return Palette(background: Color(hex: 0x0F2233), land: [Color(hex: 0x42566B), Color(hex: 0x364759)], border: Color(hex: 0x0F2233), landBorder: Color(hex: 0x27364A), text: Color(hex: 0xE8F1F8), subtext: Color(hex: 0x8FA6B8), visited: nil, isDark: true)
     case (.atlas, false):
-      return Palette(background: Color(hex: 0xD3E8F3), land: [Color(hex: 0xF7F0DE), Color(hex: 0xEDE3CB)], border: Color(hex: 0xD3E8F3), text: Color(hex: 0x17324A), subtext: Color(hex: 0x5B7890), visited: nil, isDark: false)
+      return Palette(background: Color(hex: 0xD3E8F3), land: [Color(hex: 0xF7F0DE), Color(hex: 0xEDE3CB)], border: Color(hex: 0xD3E8F3), landBorder: Color(hex: 0xCFC3A2), text: Color(hex: 0x17324A), subtext: Color(hex: 0x5B7890), visited: nil, isDark: false)
     case (.minimal, true):
-      return Palette(background: Color(hex: 0x1C1C1E), land: [Color(hex: 0x3F3F45), Color(hex: 0x3A3A3F)], border: Color(hex: 0x1C1C1E), text: .white, subtext: Color(hex: 0x98989F), visited: Color(hex: 0xF2C14E), isDark: true)
+      return Palette(background: Color(hex: 0x1C1C1E), land: [Color(hex: 0x3F3F45), Color(hex: 0x3A3A3F)], border: Color(hex: 0x1C1C1E), landBorder: Color(hex: 0x2C2C31), text: .white, subtext: Color(hex: 0x98989F), visited: Color(hex: 0xF2C14E), isDark: true)
     case (.minimal, false):
-      return Palette(background: .white, land: [Color(hex: 0xDDDDE2), Color(hex: 0xD6D6DB)], border: .white, text: Color(hex: 0x111111), subtext: Color(hex: 0x6C6C70), visited: Color(hex: 0xD99A1C), isDark: false)
+      return Palette(background: .white, land: [Color(hex: 0xDDDDE2), Color(hex: 0xD6D6DB)], border: .white, landBorder: Color(hex: 0xC2C2C8), text: Color(hex: 0x111111), subtext: Color(hex: 0x6C6C70), visited: Color(hex: 0xD99A1C), isDark: false)
     }
   }
 

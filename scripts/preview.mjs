@@ -11,8 +11,8 @@ let land = "", vis = "", dots = "";
 for (const c of world.c) {
   const on = visited.has(c.id);
   const fill = on ? visitedColor(p, c.k, c.m, scheme) : "url(#foil)";
-  const el = `<path d="${d(c)}" fill="${fill}" fill-rule="evenodd" stroke="${p.border}" stroke-width="${0.35 / pxPerUnit}" stroke-linejoin="round"/>`;
-  if (on) vis += el; else land += el;
+  const el = `<path d="${d(c)}" fill="${fill}" fill-rule="evenodd" stroke="${on ? p.border : p.landBorder}" stroke-width="${(on ? 0.35 : 0.5) / pxPerUnit}" stroke-linejoin="round"/>`;
+  if (d(c)) { if (on) vis += el; else land += el; }
   if (on ? c.s * pxPerUnit < 2.2 : c.s * pxPerUnit < 1.2 && c.id) {
     const r = (on ? 1.8 : 0.7) / pxPerUnit;
     dots += `<circle cx="${c.x}" cy="${c.y}" r="${r}" fill="${on ? visitedColor(p, c.k, c.m, scheme) : p.land[0]}"/>`;

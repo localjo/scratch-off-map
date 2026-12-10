@@ -6,6 +6,9 @@ import { PALETTES, visitedColor, type MapStyleId, type Scheme } from "./mapStyle
 import { MAP_HEIGHT, MAP_WIDTH, SHAPES } from "./world";
 
 const Shape = memo(function Shape(props: { d: string; fill: string; stroke: string; strokeWidth: number }) {
+  // Islands too small to have an outline are drawn as dots only. An empty path must not
+  // be drawn at all: with a gradient fill it would paint the whole map.
+  if (!props.d) return null;
   return (
     <Path
       d={props.d}
@@ -42,7 +45,13 @@ export const MapPreview = memo(function MapPreview({ visited, scheme, style = "g
     const isVisited = shape.id !== "" && visited.has(shape.id);
     const fill = isVisited ? visitedColor(palette, shape.continent, shape.shade, scheme) : "url(#foil)";
     (isVisited ? colored : land).push(
-      <Shape key={key} d={shape.d} fill={fill} stroke={palette.border} strokeWidth={strokeWidth} />
+      <Shape
+        key={key}
+        d={shape.d}
+        fill={fill}
+        stroke={isVisited ? palette.border : palette.landBorder}
+        strokeWidth={isVisited ? strokeWidth : strokeWidth * 1.4}
+      />
     );
     const onScreen = shape.size / unit;
     if (isVisited ? onScreen < 2.2 : onScreen < 1.2 && shape.id !== "") {
