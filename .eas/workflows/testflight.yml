@@ -16,6 +16,8 @@ jobs:
   send_to_testflight:
     name: Send to TestFlight
     needs: [build_ios]
-    type: testflight
+    # "submit" works on Expo's free plan. The "testflight" job type needs a paid plan.
+    type: submit
     params:
       build_id: ${{ needs.build_ios.outputs.build_id }}
+      profile: testflight
