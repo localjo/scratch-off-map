@@ -31,6 +31,8 @@ type Props = {
   scheme: Scheme;
   /** Called when a country has been scratched off. */
   onScratched: (code: string) => void;
+  /** Show the "how to use" line while nothing is being scratched. */
+  showHint?: boolean;
 };
 
 type View2D = { k: number; ox: number; oy: number };
@@ -206,7 +208,7 @@ function Foil({ palette }: { palette: Palette }) {
 
 // ------------------------------------------------------------------ component
 
-export function ScratchMap({ width, height, visited, scheme, onScratched }: Props) {
+export function ScratchMap({ width, height, visited, scheme, onScratched, showHint = false }: Props) {
   const palette = PALETTES.gold[scheme];
   const [, redraw] = useReducer((n: number) => n + 1, 0);
 
@@ -400,7 +402,13 @@ export function ScratchMap({ width, height, visited, scheme, onScratched }: Prop
       onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: () => true,
       onPanResponderTerminationRequest: () => false,
-      onPanResponderGrant: onTouch,
+      onPanResponderGrant: (event) => {
+        // The map can move on screen (full screen, rotation), so check where it is at each touch.
+        container.current?.measureInWindow((x: number, y: number) => {
+          origin.current = { x, y };
+        });
+        onTouch(event);
+      },
       onPanResponderStart: onTouch,
       onPanResponderMove: onTouch,
       onPanResponderRelease: onEnd,
@@ -489,11 +497,13 @@ export function ScratchMap({ width, height, visited, scheme, onScratched }: Prop
         </Svg>
       ) : null}
 
-      <View style={styles.overlay} pointerEvents="none">
-        <Text style={[styles.pill, { color: palette.text, backgroundColor: palette.background }]}>
-          {label.current ?? "Scratch with one finger · Zoom and move with two"}
-        </Text>
-      </View>
+      {label.current || showHint ? (
+        <View style={styles.overlay} pointerEvents="none">
+          <Text style={[styles.pill, { color: palette.text, backgroundColor: palette.background }]}>
+            {label.current ?? "Scratch with one finger · Zoom and move with two"}
+          </Text>
+        </View>
+      ) : null}
     </View>
   );
 }

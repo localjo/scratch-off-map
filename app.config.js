@@ -19,7 +19,8 @@ module.exports = {
   slug: "scratch-map",
   owner: "localjo",
   version: "1.0.0",
-  orientation: "default", // the scratch map is easier to use in landscape
+  // Portrait by default. The full screen map switches to landscape (see src/App.tsx).
+  orientation: "default",
   icon: "./assets/icon.png",
   scheme: "scratchmap",
   userInterfaceStyle: "automatic",
@@ -28,6 +29,7 @@ module.exports = {
     bundleIdentifier: BUNDLE_ID,
     deploymentTarget: "17.0",
     supportsTablet: true,
+    requireFullScreen: true, // needed for the orientation lock on iPad
     ...(APPLE_TEAM_ID ? { appleTeamId: APPLE_TEAM_ID } : {}),
     config: { usesNonExemptEncryption: false },
     // Read by the Swift module. Must match the free "N-Day Trial" in-app purchase.
@@ -38,6 +40,6 @@ module.exports = {
       "com.apple.developer.ubiquity-kvstore-identifier": `$(TeamIdentifierPrefix)${BUNDLE_ID}`,
     },
   },
-  plugins: ["@bacons/apple-targets"],
+  plugins: ["@bacons/apple-targets", ["expo-screen-orientation", { initialOrientation: "PORTRAIT_UP" }]],
   ...(EAS_PROJECT_ID ? { extra: { eas: { projectId: EAS_PROJECT_ID } } } : {}),
 };
