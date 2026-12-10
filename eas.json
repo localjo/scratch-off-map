@@ -25,6 +25,7 @@
   "submit": {
     "production": {
       "ios": {}
-    }
+    },
+    "testflight": { "extends": "production" }
   }
 }
