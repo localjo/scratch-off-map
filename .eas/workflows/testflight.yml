@@ -1,0 +1,21 @@
+# Builds the app and sends it to TestFlight on every push to main.
+# Needs the GitHub repository connected to the Expo project (see HANDOFF.md).
+name: TestFlight
+
+on:
+  push:
+    branches: ['main']
+
+jobs:
+  build_ios:
+    name: Build
+    type: build
+    params:
+      platform: ios
+      profile: testflight
+  send_to_testflight:
+    name: Send to TestFlight
+    needs: [build_ios]
+    type: testflight
+    params:
+      build_id: ${{ needs.build_ios.outputs.build_id }}
